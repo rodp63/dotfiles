@@ -31,7 +31,8 @@ sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get -y install \
     zsh \
     golang-go \
     make \
-    bat
+    bat \
+    keyd
 
 sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get -y install \
     build-essential \
@@ -88,6 +89,21 @@ printf '(load-file "~/.dotfiles/.emacs")\n' > "$HOME/.emacs"
 mkdir -p "$HOME/.oh-my-zsh/custom/themes"
 ln -sfn "$HOME/.dotfiles/.oh-my-zsh/custom/themes/rodp63.zsh-theme" \
         "$HOME/.oh-my-zsh/custom/themes/rodp63.zsh-theme"
+
+echo "Configuring keyd (Caps Lock / left Ctrl swap)..."
+sudo mkdir -p /etc/keyd
+sudo ln -sfn "$HOME/.dotfiles/keyd/default.conf" /etc/keyd/default.conf
+sudo systemctl enable --now keyd
+sudo systemctl restart keyd
+
+echo "Applying GNOME keybinding preferences..."
+# Let keyd own all keyboard remapping; xkb options would conflict with it.
+gsettings set org.gnome.desktop.input-sources xkb-options "[]"
+# Swap Alt+Tab and Super+Tab (window switcher on Super, app switcher on Alt).
+gsettings set org.gnome.desktop.wm.keybindings switch-windows "['<Super>Tab']"
+gsettings set org.gnome.desktop.wm.keybindings switch-windows-backward "['<Super><Shift>Tab']"
+gsettings set org.gnome.desktop.wm.keybindings switch-applications "['<Alt>Tab']"
+gsettings set org.gnome.desktop.wm.keybindings switch-applications-backward "['<Alt><Shift>Tab']"
 
 echo "Setting zsh as default shell..."
 sudo chsh -s "$(command -v zsh)" "$USER"

@@ -356,6 +356,12 @@
 ;; General
 (global-set-key (kbd "<escape>") 'keyboard-escape-quit)
 (global-set-key (kbd "s-r") 'revert-buffer)
+;; macOS-style cut/copy/paste/save
+(global-set-key (kbd "s-x") 'kill-region)
+(global-set-key (kbd "s-c") 'kill-ring-save)
+(global-set-key (kbd "s-v") 'yank)
+(global-set-key (kbd "s-s") 'save-buffer)
+(global-set-key (kbd "s-z") 'undo)
 (global-set-key (kbd "C-c w") 'select-current-word)
 (global-set-key (kbd "C-c l") 'select-current-line)
 (global-set-key (kbd "C-c u") 'duplicate-current-line)
